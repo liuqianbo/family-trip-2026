@@ -1,0 +1,1511 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>美加 14 日亲子旅行手册</title>
+  <style>
+    :root {
+      --harbor: #17465d;
+      --harbor-2: #0e3346;
+      --forest: #315c49;
+      --snow: #f8faf8;
+      --paper: #fffdf8;
+      --warm: #ede8df;
+      --line: #dcd6cb;
+      --ink: #1e292d;
+      --muted: #6b7474;
+      --soft: #f4f0e8;
+      --orange: #c66f42;
+      --orange-soft: #f4d2bd;
+      --shadow: 0 18px 42px rgba(25, 42, 48, .10);
+      --radius: 8px;
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(49, 92, 73, .12), transparent 28rem),
+        linear-gradient(180deg, #f5f2ea 0%, #fbfaf6 42%, #f4f0e8 100%);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    body.compact .detail,
+    body.compact .option-grid,
+    body.compact .food,
+    body.compact .map-list {
+      display: none;
+    }
+
+    body.compact .day-card {
+      min-height: 0;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: end;
+      padding: 24px 0 36px;
+      overflow: hidden;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(10, 41, 56, .12), rgba(10, 41, 56, .86)),
+        linear-gradient(135deg, #17465d 0%, #315c49 58%, #d48a52 100%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .34;
+      background:
+        linear-gradient(140deg, transparent 0 45%, rgba(255, 255, 255, .32) 45.2% 46%, transparent 46.2%),
+        linear-gradient(24deg, transparent 0 58%, rgba(255, 255, 255, .18) 58.2% 59%, transparent 59.2%),
+        radial-gradient(circle at 78% 20%, rgba(255, 255, 255, .72) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 84% 17%, rgba(255, 255, 255, .55) 0 1px, transparent 1.8px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: -6vw;
+      right: -6vw;
+      bottom: -1px;
+      height: 34vh;
+      background:
+        linear-gradient(155deg, transparent 0 42%, rgba(255, 255, 255, .96) 42.2% 60%, transparent 60.2%),
+        linear-gradient(30deg, transparent 0 52%, rgba(236, 232, 223, .96) 52.2% 72%, transparent 72.2%),
+        linear-gradient(180deg, transparent 0, rgba(14, 51, 70, .14) 100%);
+      clip-path: polygon(0 64%, 14% 48%, 27% 57%, 42% 30%, 55% 50%, 70% 22%, 84% 46%, 100% 26%, 100% 100%, 0 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding-bottom: 8vh;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: rgba(255, 255, 255, .82);
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 850px;
+      margin-bottom: 10px;
+      font-size: clamp(42px, 11vw, 86px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      font-weight: 760;
+    }
+
+    .hero-sub {
+      margin-bottom: 20px;
+      color: rgba(255, 255, 255, .88);
+      font-size: clamp(18px, 4.8vw, 28px);
+      line-height: 1.35;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .10);
+      color: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(10px);
+      font-size: 14px;
+    }
+
+    .route {
+      max-width: 760px;
+      margin: 0;
+      color: rgba(255, 255, 255, .88);
+      font-size: 15px;
+    }
+
+    .sticky-tools {
+      position: sticky;
+      top: 0;
+      z-index: 12;
+      background: rgba(248, 250, 248, .86);
+      border-bottom: 1px solid rgba(220, 214, 203, .84);
+      backdrop-filter: blur(18px);
+    }
+
+    .tool-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+      scrollbar-width: none;
+    }
+
+    .tool-row::-webkit-scrollbar { display: none; }
+
+    button, .map-btn {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 9px 13px;
+      font: inherit;
+      font-size: 14px;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
+    }
+
+    button:hover, .map-btn:hover { transform: translateY(-1px); }
+
+    button.active,
+    .primary-btn {
+      border-color: var(--harbor);
+      background: var(--harbor);
+      color: #fff;
+    }
+
+    main { padding: 34px 0 64px; }
+
+    section { margin: 0 0 36px; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin-bottom: 4px;
+      font-size: clamp(26px, 7vw, 42px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .section-note {
+      max-width: 680px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric,
+    .panel,
+    .day-card,
+    .check-item,
+    .risk-item,
+    .pack-item,
+    .compact-item {
+      border: 1px solid rgba(220, 214, 203, .92);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 248, .86);
+      box-shadow: var(--shadow);
+    }
+
+    .metric {
+      min-height: 128px;
+      padding: 16px;
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 28px;
+      line-height: 1.1;
+      color: var(--harbor-2);
+    }
+
+    .metric span,
+    .metric p {
+      display: block;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .wide { grid-column: 1 / -1; }
+
+    .principles {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .principles li {
+      padding-left: 16px;
+      position: relative;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .principles li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .72em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .day-card {
+      overflow: hidden;
+    }
+
+    .day-summary {
+      width: 100%;
+      min-height: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: start;
+      padding: 18px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      white-space: normal;
+    }
+
+    .day-summary:hover { transform: none; }
+
+    .day-tag {
+      display: inline-flex;
+      width: fit-content;
+      margin-bottom: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(23, 70, 93, .09);
+      color: var(--harbor);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .day-summary h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chevron {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--harbor);
+      font-size: 18px;
+      transition: transform .18s ease;
+    }
+
+    .day-card.open .chevron { transform: rotate(180deg); }
+
+    .detail {
+      display: none;
+      padding: 0 18px 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .day-card.open .detail { display: block; }
+
+    .detail-grid {
+      display: grid;
+      gap: 14px;
+      padding-top: 16px;
+    }
+
+    .mini-block {
+      padding: 14px;
+      border-radius: var(--radius);
+      background: rgba(244, 240, 232, .72);
+      border: 1px solid rgba(220, 214, 203, .65);
+    }
+
+    .mini-block h4 {
+      margin: 0 0 8px;
+      color: var(--harbor-2);
+      font-size: 14px;
+    }
+
+    .mini-block ul,
+    .mini-block ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .mini-block li { margin: 4px 0; }
+
+    .keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .keyword {
+      display: inline-flex;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .map-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      max-width: 100%;
+      color: var(--harbor);
+      font-size: 13px;
+    }
+
+    .daily-map {
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(255, 253, 248, .98), rgba(244, 240, 232, .84)),
+        radial-gradient(circle at 92% 10%, rgba(198, 111, 66, .18), transparent 13rem);
+    }
+
+    .daily-map-head {
+      padding: 15px 15px 12px;
+      border-bottom: 1px solid rgba(220, 214, 203, .72);
+    }
+
+    .daily-map-kicker {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 760;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .daily-map-title {
+      margin: 0;
+      color: var(--harbor-2);
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    .daily-map-mode {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .route-visual {
+      position: relative;
+      display: grid;
+      gap: 0;
+      padding: 14px 15px 8px;
+    }
+
+    .route-stop {
+      position: relative;
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      min-height: 46px;
+      padding-bottom: 15px;
+    }
+
+    .route-stop:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 34px;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--harbor), rgba(23, 70, 93, .16));
+    }
+
+    .route-stop:not(:last-child)::before {
+      content: "↓";
+      position: absolute;
+      left: 10px;
+      bottom: -4px;
+      z-index: 1;
+      color: var(--forest);
+      font-size: 13px;
+      line-height: 1;
+      background: var(--paper);
+      border-radius: 999px;
+    }
+
+    .route-marker {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--harbor);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(23, 70, 93, .18);
+    }
+
+    .route-name {
+      min-width: 0;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.32;
+    }
+
+    .route-query {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    .route-map-link {
+      min-height: 34px;
+      padding: 6px 10px;
+      border-color: rgba(23, 70, 93, .18);
+      background: rgba(255, 255, 255, .74);
+      font-size: 12px;
+    }
+
+    .route-actions {
+      display: grid;
+      gap: 7px;
+      padding: 0 15px 15px;
+    }
+
+    .route-full-btn {
+      width: 100%;
+      border-color: var(--forest);
+      background: var(--forest);
+      color: #fff;
+      font-weight: 720;
+    }
+
+    .route-help {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .option-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-card {
+      padding: 13px;
+      border: 1px solid rgba(49, 92, 73, .18);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .72);
+    }
+
+    .option-card strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--forest);
+    }
+
+    .food {
+      border-left: 3px solid var(--orange);
+    }
+
+    .list-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .check-item,
+    .risk-item,
+    .pack-item,
+    .compact-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px 13px;
+      box-shadow: none;
+    }
+
+    .check-item input {
+      margin-top: 7px;
+      accent-color: var(--forest);
+    }
+
+    .risk-item::before,
+    .pack-item::before,
+    .compact-item::before {
+      content: "";
+      flex: 0 0 8px;
+      width: 8px;
+      height: 8px;
+      margin-top: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .pack-item::before { background: var(--forest); }
+    .compact-item::before { background: var(--harbor); }
+
+    .compact-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    footer {
+      padding: 26px 0 40px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (min-width: 720px) {
+      .dashboard { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .days-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .detail-grid .full { grid-column: 1 / -1; }
+      .option-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .list-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .compact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1020px) {
+      .days-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .list-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .compact-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .wrap,
+      .hero-inner {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .hero { min-height: 88vh; }
+
+      .dashboard { grid-template-columns: 1fr; }
+
+      .day-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .chevron {
+        justify-self: end;
+        margin-top: -42px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 36px 0;
+        color: #111;
+        background: #fff;
+      }
+
+      .hero::before,
+      .hero::after,
+      .sticky-tools,
+      .chevron {
+        display: none;
+      }
+
+      .hero-sub,
+      .route,
+      .eyebrow,
+      .pill {
+        color: #333;
+      }
+
+      .pill {
+        border-color: #ccc;
+        background: #fff;
+      }
+
+      .days-grid,
+      .dashboard,
+      .list-grid,
+      .compact-list {
+        display: block;
+      }
+
+      .day-card,
+      .metric,
+      .check-item,
+      .risk-item,
+      .pack-item,
+      .compact-item {
+        break-inside: avoid;
+        box-shadow: none;
+        margin-bottom: 12px;
+      }
+
+      .detail {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Family field guide · Pacific Northwest</p>
+      <h1>美加 14 日亲子旅行手册</h1>
+      <p class="hero-sub">Vancouver · Seattle · Mount Rainier</p>
+      <div class="hero-meta">
+        <span class="pill">2026.07.25 - 2026.08.07</span>
+        <span class="pill">海港、森林、观鲸、城市、航空、雪山</span>
+      </div>
+      <p class="route">路线概览：温哥华 → 西雅图 → 雷尼尔山 → 西雅图 → 温哥华 → 上海</p>
+    </div>
+  </header>
+
+  <nav class="sticky-tools" aria-label="行程筛选与工具">
+    <div class="wrap tool-row">
+      <button class="filter active" data-filter="All">All</button>
+      <button class="filter" data-filter="Vancouver">Vancouver</button>
+      <button class="filter" data-filter="Seattle">Seattle</button>
+      <button class="filter" data-filter="Mount Rainier">Mount Rainier</button>
+      <button class="filter" data-filter="Transit">Transit</button>
+      <button id="compactToggle" type="button">Show Compact View</button>
+      <button class="primary-btn" id="printBtn" type="button">Print / Save as PDF</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section aria-labelledby="overview-title">
+      <div class="section-head">
+        <div>
+          <h2 id="overview-title">总览 Dashboard</h2>
+          <p class="section-note">每天一个主菜，节奏留白，亲子旅行优先舒适和可调整性。</p>
+        </div>
+      </div>
+      <div class="dashboard">
+        <article class="metric">
+          <strong>14 天</strong>
+          <span>总天数</span>
+        </article>
+        <article class="metric">
+          <strong>3 城</strong>
+          <span>温哥华 / 西雅图 / 雷尼尔山</span>
+        </article>
+        <article class="metric">
+          <strong>5 类</strong>
+          <span>Canada Line / Amtrak / Water Taxi / 租车 / 飞机</span>
+        </article>
+        <article class="metric">
+          <strong>已取消</strong>
+          <span>西雅图奥莱 / 奥林匹克国家公园</span>
+        </article>
+        <article class="metric wide">
+          <strong>旅行原则</strong>
+          <ul class="principles">
+            <li>每天一个主菜，少量 backup。</li>
+            <li>不拖大行李去观鲸。</li>
+            <li>雷尼尔山 Day 12 早进山。</li>
+            <li>西雅图 Day 9 作为缓冲日。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="days-title">
+      <div class="section-head">
+        <div>
+          <h2 id="days-title">每日行程</h2>
+          <p class="section-note">点击卡片展开细节；每一天都有独立 Daily Route Map、完整路线按钮和单点地图链接。</p>
+        </div>
+      </div>
+      <div class="days-grid" id="daysGrid"></div>
+    </section>
+
+    <section aria-labelledby="booking-title">
+      <div class="section-head">
+        <div>
+          <h2 id="booking-title">Booking Checklist</h2>
+          <p class="section-note">出发前逐项确认门票、开放时间、交通和跨境手续。</p>
+        </div>
+      </div>
+      <div class="list-grid" id="bookingList"></div>
+    </section>
+
+    <section aria-labelledby="risk-title">
+      <div class="section-head">
+        <div>
+          <h2 id="risk-title">Risk & Tips</h2>
+          <p class="section-note">这些是旅途中最值得提前统一口径的提醒。</p>
+        </div>
+      </div>
+      <div class="list-grid" id="riskList"></div>
+    </section>
+
+    <section aria-labelledby="compact-title">
+      <div class="section-head">
+        <div>
+          <h2 id="compact-title">Compact Version</h2>
+          <p class="section-note">非常短的每日核心行程，适合临时扫一眼。</p>
+        </div>
+      </div>
+      <div class="compact-list" id="compactList"></div>
+    </section>
+
+    <section aria-labelledby="packing-title">
+      <div class="section-head">
+        <div>
+          <h2 id="packing-title">Packing & Gear</h2>
+          <p class="section-note">观鲸、山里和长途飞行都照顾到的轻量装备清单。</p>
+        </div>
+      </div>
+      <div class="list-grid" id="packingList"></div>
+    </section>
+  </main>
+
+  <footer>
+    美加亲子旅行手册 · 请在出发前以官网信息再次确认票务、开放时间与入园政策
+  </footer>
+
+  <script>
+    const days = [
+      {
+        day: 1,
+        date: "7月25日 周六",
+        city: "Vancouver",
+        stay: "Hyatt Regency Vancouver / 温哥华凯悦",
+        theme: "抵达温哥华：海港初体验",
+        keywords: ["Canada Line", "Coal Harbour", "FlyOver Canada", "Gastown", "Robson Street"],
+        timeline: ["抵达温哥华机场后：Canada Line 前往 Vancouver City Centre Station", "入住 Hyatt Regency Vancouver", "下午：步行前往 Coal Harbour，看水上飞机起降", "可选：FlyOver Canada", "傍晚：Gastown 蒸汽钟 / Robson Street 轻逛", "晚上：酒店附近晚餐，自由选择"],
+        route: ["Vancouver International Airport", "Vancouver City Centre Station", "Hyatt Regency Vancouver", "Coal Harbour", "FlyOver Canada", "Gastown Steam Clock", "Robson Street"],
+        backup: ["第一天不要排太满，核心是恢复体力。", "如果已经去 FlyOver Canada，顺路看一下 Canada Place 即可，不单独设 Canada Place 节点。"],
+        transport: "Canada Line + 步行 / 短途打车",
+        booking: "FlyOver Canada 如确定体验，提前看票价和场次。",
+        tips: ["Day 1 不重复安排 Canada Place。", "Joe Fortes 等餐厅只作为 Food Backup，不进入主路线地图。"],
+        maps: ["Vancouver International Airport", "Vancouver City Centre Station", "Hyatt Regency Vancouver", "Coal Harbour Vancouver", "FlyOver Canada", "Gastown Steam Clock", "Robson Street Vancouver"],
+        food: ["Joe Fortes Seafood & Chop House", "酒店附近中餐 / 日式拉面 / 简餐"]
+      },
+      {
+        day: 2,
+        date: "7月26日 周日",
+        city: "Vancouver",
+        stay: "Hyatt Regency Vancouver",
+        theme: "温哥华：轻松半日 + 傍晚 Capilano",
+        keywords: ["轻松上午", "Capilano Suspension Bridge", "森林", "傍晚光线"],
+        timeline: ["上午：温哥华轻松半日，可从 3 个方案中选一个", "中午：市区午餐，自由选择", "下午 16:00-17:00：从 Hyatt 附近乘接驳车前往 Capilano Suspension Bridge", "傍晚：游玩 Capilano", "晚上：接驳车返回市区，酒店附近晚餐"],
+        route: ["Hyatt Regency Vancouver", "上午 option 任选一个", "Capilano Suspension Bridge Park", "Hyatt Regency Vancouver"],
+        options: [
+          { title: "Option A：Queen Elizabeth Park", desc: "适合想看城市高点、花园、轻松散步的人。", places: ["Queen Elizabeth Park"] },
+          { title: "Option B：Vancouver Art Gallery + Downtown", desc: "适合天气不好或想轻松市区逛的人。", places: ["Vancouver Art Gallery", "Robson Street", "Pacific Centre"] },
+          { title: "Option C：Yaletown + False Creek 轻松散步", desc: "适合想看城市生活、海湾、小渡轮的人。", places: ["Yaletown", "False Creek", "David Lam Park"] }
+        ],
+        backup: ["上午只选一个方向，不硬塞 Queen Elizabeth Park。", "OEB / 金边小馆等餐厅只作为 Food Backup，不进入主路线地图。"],
+        transport: "Capilano 接驳车 + 步行 / 市区短途交通",
+        booking: "Capilano 官网购票，注意 GST 税；出发前确认 Hyatt 附近免费接驳车班次。",
+        tips: ["Capilano 是 Day 2 核心。", "建议下午晚些去，人少、光线好。"],
+        maps: ["Hyatt Regency Vancouver", "Queen Elizabeth Park", "Vancouver Art Gallery", "Robson Street Vancouver", "Pacific Centre Vancouver", "Yaletown Vancouver", "False Creek Vancouver", "David Lam Park", "Capilano Suspension Bridge Park"],
+        food: ["OEB Breakfast Co.", "金边小馆 Phnom Penh", "市区中餐 / Brunch / 简餐"]
+      },
+      {
+        day: 3,
+        date: "7月27日 周一",
+        city: "Vancouver",
+        stay: "Hyatt Regency Vancouver",
+        theme: "Stanley Park 骑行 + 水族馆 + 日落",
+        keywords: ["Stanley Park", "Seawall", "Vancouver Aquarium", "English Bay"],
+        timeline: ["上午：前往 Denman Street 附近租自行车", "上午至中午：Stanley Park Seawall 逆时针骑行", "中午：公园内或附近午餐", "下午：Vancouver Aquarium", "傍晚：English Bay / Sunset Beach 看日落"],
+        route: ["Denman Street bike rental area", "Stanley Park Seawall", "Totem Poles / Lions Gate Bridge view / Third Beach / Second Beach", "Vancouver Aquarium", "English Bay Beach", "Sunset Beach Park"],
+        backup: ["本拿比泼水节只作为 backup，不作为主线。", "如果体力不足，骑行和水族馆二选一。"],
+        transport: "步行 / 打车到租车点 + 自行车",
+        booking: "Vancouver Aquarium 建议提前看票；自行车租赁可现场灵活选择。",
+        tips: ["Stanley Park 骑行是温哥华亲子体验核心。", "Vancouver Aquarium 优先级高于 Seattle Aquarium。", "租车点可在 Denman Street 附近灵活选择，如 Spokes Bicycle Rentals / Freedom Bikes。"],
+        maps: ["Denman Street Vancouver", "Spokes Bicycle Rentals Vancouver", "Stanley Park Seawall", "Stanley Park Totem Poles", "Vancouver Aquarium", "English Bay Beach", "Sunset Beach Park Vancouver"]
+      },
+      {
+        day: 4,
+        date: "7月28日 周二",
+        city: "Vancouver",
+        stay: "Vancouver Airbnb",
+        theme: "Granville Island + 观鲸 + 换 Airbnb",
+        keywords: ["Granville Island", "Public Market", "Kids Market", "Prince of Whales"],
+        timeline: ["上午：Hyatt 退房", "上午：优先把行李寄存在 Airbnb 或 Airbnb 附近", "中午：Granville Island Public Market + Kids Market", "下午：Prince of Whales Whale Watching", "傍晚：入住 Airbnb", "晚上：Granville Island / Kitsilano 周边自由晚餐"],
+        route: ["Hyatt Regency Vancouver", "Airbnb luggage drop / nearby luggage storage", "Granville Island", "Granville Island Public Market", "Kids Market", "Prince of Whales Whale Watching Vancouver", "Airbnb"],
+        backup: ["如果 Airbnb 不能提前放行李：优先找 Bounce / Stasher / Nannybag；实在不行再回 Hyatt 寄存。", "不要拖着大行李去观鲸。"],
+        transport: "打车 / 步行 + 观鲸船",
+        booking: "Prince of Whales Whale Watching 提前预约；确认集合时间，建议提前 30-45 分钟到。",
+        tips: ["观鲸带防风外套、帽子、防晒、晕船药。", "Airbnb 离 Granville Island / Public Market 更近，所以这天安排在这里是合理的。"],
+        maps: ["Hyatt Regency Vancouver", "Granville Island", "Granville Island Public Market", "Kids Market Granville Island", "Prince of Whales Whale Watching Vancouver"]
+      },
+      {
+        day: 5,
+        date: "7月29日 周三",
+        city: "Vancouver",
+        stay: "Vancouver Airbnb",
+        theme: "UBC + Kitsilano 海滩日",
+        keywords: ["UBC", "Beaty Biodiversity Museum", "Kitsilano Beach", "Kitsilano Pool"],
+        timeline: ["上午：UBC", "上午：优先 Beaty Biodiversity Museum，可选 MOA", "中午：UBC / Kitsilano 午餐", "下午：Kitsilano Beach / Kitsilano Pool", "傍晚：Kitsilano Showboat", "晚上：Kitsilano 周边晚餐"],
+        route: ["University of British Columbia", "Beaty Biodiversity Museum", "Museum of Anthropology at UBC", "Kitsilano Beach", "Kitsilano Pool", "Kitsilano Showboat"],
+        backup: ["Margaret Pigott Park 网红秋千", "Vancouver Museum / Vancouver Maritime Museum", "天气不好时增加室内博物馆比例"],
+        transport: "公交 / 打车",
+        booking: "Kitsilano Pool 需要提前确认预约与开放时段；博物馆开放时间出发前再查。",
+        tips: ["这一天主线是 UBC + Kitsilano，不绕 Richmond。", "Richmond 夜市当天不是周末，不考虑。"],
+        maps: ["University of British Columbia", "Beaty Biodiversity Museum", "Museum of Anthropology at UBC", "Kitsilano Beach", "Kitsilano Pool", "Kitsilano Showboat", "Margaret Pigott Park Vancouver", "Museum of Vancouver", "Vancouver Maritime Museum"]
+      },
+      {
+        day: 6,
+        date: "7月30日 周四",
+        city: "Transit / Seattle",
+        stay: "Seattle Airbnb / 425 Vine Street 503, Seattle, WA 98121",
+        theme: "温哥华 → 西雅图：Pike Place + Waterfront",
+        keywords: ["Amtrak Cascades", "King Street Station", "Pike Place Market", "Waterfront"],
+        timeline: ["07:25-11:40：Amtrak Cascades 517，温哥华 → 西雅图", "中午：抵达 King Street Station", "下午：民宿寄存 / 入住", "下午：Pike Place Market", "傍晚：Waterfront / Seattle Great Wheel", "晚上：Whole Foods 采购"],
+        route: ["Vancouver Pacific Central Station", "Amtrak Cascades", "King Street Station Seattle", "Seattle Airbnb 425 Vine Street", "Pike Place Market", "Original Starbucks", "Gum Wall", "Seattle Waterfront", "Seattle Great Wheel", "Whole Foods Market Seattle"],
+        backup: ["Pioneer Square 可路过，不建议晚上深逛。"],
+        transport: "Amtrak Cascades + 步行 / 打车",
+        booking: "Amtrak Cascades + I-94 提前处理；火车座位和跨境材料提前确认。",
+        tips: ["跨境火车注意 I-94。", "火车选右侧座位看海景。", "派克市场、第一家星巴克、口香糖墙距离很近，随意逛即可。"],
+        maps: ["Pacific Central Station Vancouver", "King Street Station Seattle", "425 Vine Street 503 Seattle WA 98121", "Pike Place Market", "Original Starbucks Pike Place", "Gum Wall Seattle", "Seattle Waterfront", "Seattle Great Wheel", "Whole Foods Market Seattle"]
+      },
+      {
+        day: 7,
+        date: "7月31日 周五",
+        city: "Seattle",
+        stay: "Seattle Airbnb / 425 Vine Street 503, Seattle, WA 98121",
+        theme: "Seattle Center：科学馆、玻璃艺术、太空针",
+        keywords: ["Pacific Science Center", "Chihuly", "Space Needle", "Kerry Park"],
+        timeline: ["上午：Pacific Science Center", "下午：Chihuly Garden and Glass", "傍晚：Space Needle 或 Kerry Park", "晚上：市区晚餐"],
+        route: ["Pacific Science Center", "Chihuly Garden and Glass", "Space Needle", "Kerry Park"],
+        backup: ["天气好 + 买得到日落票：Space Needle。", "天气一般 / 不想登塔：Kerry Park。"],
+        transport: "步行 / 短途打车",
+        booking: "Space Needle 如要上，提前买 timed ticket。",
+        tips: ["Kerry Park 能把 Space Needle 和城市天际线一起拍进去。"],
+        maps: ["Pacific Science Center", "Chihuly Garden and Glass", "Space Needle", "Kerry Park Seattle"]
+      },
+      {
+        day: 8,
+        date: "8月1日 周六",
+        city: "Seattle",
+        stay: "Seattle Airbnb / 425 Vine Street 503, Seattle, WA 98121",
+        theme: "Alki Beach + Water Taxi 慢节奏海岸日",
+        keywords: ["Water Taxi", "West Seattle", "Alki Beach", "Olympic Sculpture Park"],
+        timeline: ["上午：Pier 50 坐 Water Taxi 去 West Seattle", "上午：Seacrest Park 看西雅图 skyline", "中午：Alki Beach 附近午餐", "下午：Alki Beach 海边散步 / 玩沙 / 轻骑行", "下午晚些：Water Taxi 回市区", "傍晚：Waterfront / Olympic Sculpture Park"],
+        route: ["Pier 50 Seattle", "West Seattle Water Taxi", "Seacrest Park", "Alki Beach", "Olympic Sculpture Park"],
+        backup: ["这一天不再塞 Seattle Aquarium。", "重点是放松、海景、城市天际线。"],
+        transport: "Water Taxi + 步行 / 轻骑行",
+        booking: "Water Taxi 船班出发前确认。",
+        tips: ["这天保持慢节奏，适合孩子玩沙和看 skyline。"],
+        maps: ["Pier 50 Seattle", "Seacrest Park Seattle", "Alki Beach", "Olympic Sculpture Park Seattle"],
+        food: ["Spud Fish & Chips", "Salty's on Alki Beach"]
+      },
+      {
+        day: 9,
+        date: "8月2日 周日",
+        city: "Seattle",
+        stay: "Seattle Airbnb / 425 Vine Street 503, Seattle, WA 98121",
+        theme: "西雅图本地生活 + 湖景 + 购物缓冲日",
+        keywords: ["Capitol Hill", "Starbucks Reserve", "Gas Works Park", "Lake Union", "University Village"],
+        timeline: ["上午：Starbucks Reserve Roastery", "上午：Capitol Hill 逛街", "中午：Capitol Hill 午餐", "下午：Gas Works Park + Lake Union", "可选：Fremont Troll", "傍晚：University Village / Downtown 补买", "晚上：Whole Foods 采购，回酒店整理"],
+        route: ["Starbucks Reserve Roastery Seattle", "Capitol Hill Seattle", "Gas Works Park", "Lake Union", "Fremont Troll", "University Village", "Whole Foods Market Seattle"],
+        backup: ["Discovery Park", "Nordstrom Rack Downtown Seattle", "Snoqualmie Falls 半日"],
+        transport: "市区交通 / 打车",
+        booking: "购物和补给日，无重预约。",
+        tips: ["已取消远奥莱。", "已取消奥林匹克国家公园。", "这一天是雷尼尔山前的缓冲日，不要排太硬。"],
+        maps: ["Starbucks Reserve Roastery Seattle", "Capitol Hill Seattle", "Gas Works Park", "Lake Union Seattle", "Fremont Troll", "University Village Seattle", "Discovery Park Seattle", "Nordstrom Rack Downtown Seattle", "Snoqualmie Falls"]
+      },
+      {
+        day: 10,
+        date: "8月3日 周一",
+        city: "Seattle",
+        stay: "Seattle Airbnb / 425 Vine Street 503, Seattle, WA 98121",
+        theme: "机场租车 + 飞行博物馆 + 华盛顿大学",
+        keywords: ["Seattle Airport Car Rental", "Museum of Flight", "University of Washington", "Suzzallo Library"],
+        timeline: ["上午：前往机场租车", "中午前后：Museum of Flight", "下午：University of Washington", "下午：Suzzallo Library / Red Square", "傍晚：University Village", "晚上：回 Seattle Airbnb"],
+        route: ["Seattle-Tacoma International Airport Car Rental", "Museum of Flight", "University of Washington", "Suzzallo Library", "Red Square University of Washington", "University Village", "Seattle Airbnb 425 Vine Street"],
+        backup: ["机场租车如果便宜明显，可以接受。", "注意酒店停车费。"],
+        transport: "机场租车 + 自驾",
+        booking: "租车订单、Museum of Flight 门票、Suzzallo Library 开放时间提前确认。",
+        tips: ["车内不要放包和贵重物品。", "这里是 University of Washington，不是 UBC。"],
+        maps: ["Seattle-Tacoma International Airport Rental Car Facility", "Museum of Flight Seattle", "University of Washington", "Suzzallo Library", "Red Square University of Washington", "University Village Seattle", "425 Vine Street 503 Seattle WA 98121"]
+      },
+      {
+        day: 11,
+        date: "8月4日 周二",
+        city: "Mount Rainier",
+        stay: "Nisqually Lodge",
+        theme: "西雅图 → 雷尼尔山：Paradise 初体验",
+        keywords: ["Mount Rainier", "Nisqually Entrance", "Paradise", "Narada Falls", "Reflection Lakes"],
+        timeline: ["06:30-07:00：从西雅图出发", "上午：Nisqually Entrance 入园", "中午前后：前往 Paradise 区域", "下午：Narada Falls / Myrtle Falls / Reflection Lakes", "傍晚：入住 Nisqually Lodge", "晚上：Ashford 镇上晚餐"],
+        route: ["Seattle Airbnb 425 Vine Street", "Nisqually Entrance Mount Rainier", "Paradise Mount Rainier", "Henry M. Jackson Visitor Center", "Narada Falls", "Myrtle Falls", "Reflection Lakes", "Nisqually Lodge"],
+        backup: ["如果停车困难：优先保证 Paradise 停车和短徒步。", "如果天气不好：先去 Visitor Center / Longmire。", "如果体力不足：Narada Falls + Reflection Lakes 即可。"],
+        transport: "自驾",
+        booking: "出发前确认 Mount Rainier 门票 / timed entry 政策。",
+        tips: ["Day 11 是进山适应日，不要贪。", "西雅图出发当天到 Paradise 偏晚，停车要看运气。"],
+        maps: ["425 Vine Street 503 Seattle WA 98121", "Nisqually Entrance Mount Rainier", "Paradise Mount Rainier", "Henry M. Jackson Visitor Center", "Narada Falls", "Myrtle Falls", "Reflection Lakes", "Nisqually Lodge Ashford"]
+      },
+      {
+        day: 12,
+        date: "8月5日 周三",
+        city: "Mount Rainier / Seattle",
+        stay: "Staypineapple, The Maxwell Hotel",
+        theme: "雷尼尔山核心日 + 回西雅图",
+        keywords: ["Nisqually Vista Trail", "Alta Vista Trail", "Junior Ranger", "Paradise"],
+        timeline: ["06:30：从 Nisqually Lodge 出发", "07:00 左右：入园", "07:30-08:00：Paradise 停车", "上午：Nisqually Vista Trail", "可选：Alta Vista Trail", "中午：Henry M. Jackson Visitor Center", "中午：Junior Ranger", "下午：下山回西雅图", "晚上：入住 Staypineapple, The Maxwell Hotel"],
+        route: ["Nisqually Lodge", "Paradise Mount Rainier", "Nisqually Vista Trail", "Alta Vista Trail", "Henry M. Jackson Visitor Center", "Staypineapple, The Maxwell Hotel Seattle"],
+        backup: ["Naches Peak Loop 仅作为高级 backup，不作为主线。", "如 Day 11 天气差，Day 12 优先补 Paradise 核心视野。"],
+        transport: "自驾",
+        booking: "Mount Rainier 门票 / timed entry 政策出发前再确认。",
+        tips: ["Day 12 才是雷尼尔山核心日。", "带厚衣服、防晒、墨镜、水、零食。", "Paradise 停车紧张，要早到。", "不要强行绕去 Naches Peak Loop，除非天气和体力都非常好。"],
+        maps: ["Nisqually Lodge Ashford", "Paradise Mount Rainier", "Nisqually Vista Trail", "Alta Vista Trail Mount Rainier", "Henry M. Jackson Visitor Center", "Staypineapple The Maxwell Hotel Seattle", "Naches Peak Loop Trail"]
+      },
+      {
+        day: 13,
+        date: "8月6日 周四",
+        city: "Seattle / Vancouver",
+        stay: "Sandman Hotel Vancouver Airport / 或已预订 Sandman",
+        theme: "西雅图最后补买 + 飞温哥华",
+        keywords: ["Seattle last day", "Airport", "Vancouver overnight"],
+        timeline: ["上午：Seattle Center / Downtown 轻松补漏", "中午：酒店附近吃饭", "下午：提前去机场", "19:20：西雅图飞温哥华", "晚上：入住 Sandman Hotel"],
+        route: ["Staypineapple, The Maxwell Hotel", "Seattle Center / Downtown Seattle", "Seattle-Tacoma International Airport", "Vancouver International Airport", "Sandman Hotel Vancouver Airport"],
+        backup: ["这一天不要安排重体力。", "后面接国际长途，核心是别搞崩。"],
+        transport: "打车 / 自驾还车 + 飞机",
+        booking: "西雅图 → 温哥华机票；租车还车规则提前确认。",
+        tips: ["提前去机场，给跨境航班留余量。"],
+        maps: ["Staypineapple The Maxwell Hotel Seattle", "Seattle Center", "Downtown Seattle", "Seattle-Tacoma International Airport", "Vancouver International Airport", "Sandman Hotel Vancouver Airport"]
+      },
+      {
+        day: 14,
+        date: "8月7日 周五",
+        city: "Vancouver / Shanghai",
+        stay: "飞机上",
+        theme: "温哥华 → 上海",
+        keywords: ["YVR", "International Flight", "Shanghai"],
+        timeline: ["酒店 → Vancouver International Airport", "办理国际航班", "返回上海"],
+        route: ["Sandman Hotel Vancouver Airport", "Vancouver International Airport", "Shanghai"],
+        backup: ["国际航班日不安排额外景点。"],
+        transport: "酒店接驳 / 打车 + 国际航班",
+        booking: "温哥华 → 上海航班；出发前确认航班时间和行李额度。",
+        tips: ["提前整理退税/购物票据。", "国际航班建议提前 3 小时到机场。"],
+        maps: ["Sandman Hotel Vancouver Airport", "Vancouver International Airport"]
+      }
+    ];
+
+    const dailyRoutes = [
+      {
+        day: 1,
+        title: "抵达温哥华：海港初体验",
+        mode: "walking",
+        note: "Canada Line 与步行混合，地图按落地后主线顺序展示。",
+        stops: [
+          { label: "A", name: "Vancouver International Airport", query: "Vancouver International Airport" },
+          { label: "B", name: "Hyatt Regency Vancouver", query: "Hyatt Regency Vancouver" },
+          { label: "C", name: "Coal Harbour", query: "Coal Harbour Vancouver" },
+          { label: "D", name: "FlyOver Canada", query: "FlyOver Canada" },
+          { label: "E", name: "Gastown Steam Clock", query: "Gastown Steam Clock" },
+          { label: "F", name: "Robson Street", query: "Robson Street Vancouver" }
+        ]
+      },
+      {
+        day: 2,
+        title: "轻松半日 + Capilano",
+        mode: "walking",
+        note: "上午三选一不进入固定路线；Capilano 接驳车请单独确认班次。",
+        stops: [
+          { label: "A", name: "Hyatt Regency Vancouver", query: "Hyatt Regency Vancouver" },
+          { label: "B", name: "Capilano Suspension Bridge Park", query: "Capilano Suspension Bridge Park" },
+          { label: "C", name: "Hyatt Regency Vancouver", query: "Hyatt Regency Vancouver" }
+        ]
+      },
+      {
+        day: 3,
+        title: "Stanley Park Outdoor Day",
+        mode: "bicycling",
+        note: "骑行与步行混合，地图按公园日核心体验排序。",
+        stops: [
+          { label: "A", name: "Denman Street Bike Rental Area", query: "Denman Street Vancouver" },
+          { label: "B", name: "Stanley Park Seawall", query: "Stanley Park Seawall" },
+          { label: "C", name: "Stanley Park Totem Poles", query: "Stanley Park Totem Poles" },
+          { label: "D", name: "Vancouver Aquarium", query: "Vancouver Aquarium" },
+          { label: "E", name: "English Bay Beach", query: "English Bay Beach" },
+          { label: "F", name: "Sunset Beach Park", query: "Sunset Beach Park Vancouver" }
+        ]
+      },
+      {
+        day: 4,
+        title: "Granville Island + Whale Watching",
+        mode: "walking",
+        note: "行李寄存与 Airbnb 地址需现场确认，观鲸集合点按主线展示。",
+        stops: [
+          { label: "A", name: "Hyatt Regency Vancouver", query: "Hyatt Regency Vancouver" },
+          { label: "B", name: "Granville Island", query: "Granville Island" },
+          { label: "C", name: "Granville Island Public Market", query: "Granville Island Public Market" },
+          { label: "D", name: "Kids Market", query: "Kids Market Granville Island" },
+          { label: "E", name: "Prince of Whales Whale Watching", query: "Prince of Whales Whale Watching Vancouver" }
+        ]
+      },
+      {
+        day: 5,
+        title: "UBC + Kitsilano 海滩日",
+        mode: "walking",
+        note: "跨区移动可公交或打车，路线卡只保留主线地点。",
+        stops: [
+          { label: "A", name: "University of British Columbia", query: "University of British Columbia" },
+          { label: "B", name: "Beaty Biodiversity Museum", query: "Beaty Biodiversity Museum" },
+          { label: "C", name: "Museum of Anthropology at UBC", query: "Museum of Anthropology at UBC" },
+          { label: "D", name: "Kitsilano Beach", query: "Kitsilano Beach" },
+          { label: "E", name: "Kitsilano Pool", query: "Kitsilano Pool" },
+          { label: "F", name: "Kitsilano Showboat", query: "Kitsilano Showboat" }
+        ]
+      },
+      {
+        day: 6,
+        title: "Amtrak 到西雅图 + Pike Place",
+        mode: "walking",
+        note: "跨境火车单独购票处理；地图展示抵达西雅图后的主线步行节点。",
+        stops: [
+          { label: "A", name: "Pacific Central Station Vancouver", query: "Pacific Central Station Vancouver" },
+          { label: "B", name: "King Street Station Seattle", query: "King Street Station Seattle" },
+          { label: "C", name: "Seattle Airbnb", query: "425 Vine Street 503 Seattle WA 98121" },
+          { label: "D", name: "Pike Place Market", query: "Pike Place Market" },
+          { label: "E", name: "Original Starbucks", query: "Original Starbucks Pike Place" },
+          { label: "F", name: "Gum Wall", query: "Gum Wall Seattle" },
+          { label: "G", name: "Seattle Waterfront", query: "Seattle Waterfront" },
+          { label: "H", name: "Seattle Great Wheel", query: "Seattle Great Wheel" },
+          { label: "I", name: "Whole Foods Market", query: "Whole Foods Market Seattle" }
+        ]
+      },
+      {
+        day: 7,
+        title: "Seattle Center",
+        mode: "walking",
+        note: "Space Needle 与 Kerry Park 二选一时，可在地图中临时删减。",
+        stops: [
+          { label: "A", name: "Pacific Science Center", query: "Pacific Science Center" },
+          { label: "B", name: "Chihuly Garden and Glass", query: "Chihuly Garden and Glass" },
+          { label: "C", name: "Space Needle", query: "Space Needle" },
+          { label: "D", name: "Kerry Park", query: "Kerry Park Seattle" }
+        ]
+      },
+      {
+        day: 8,
+        title: "Alki Beach + Water Taxi",
+        mode: "walking",
+        note: "Water Taxi 船班单独确认；路线按钮用于查看当天岸上节点。",
+        stops: [
+          { label: "A", name: "Pier 50 Seattle", query: "Pier 50 Seattle" },
+          { label: "B", name: "Seacrest Park", query: "Seacrest Park Seattle" },
+          { label: "C", name: "Alki Beach", query: "Alki Beach" },
+          { label: "D", name: "Olympic Sculpture Park", query: "Olympic Sculpture Park Seattle" }
+        ]
+      },
+      {
+        day: 9,
+        title: "Capitol Hill + Lake Union + Shopping",
+        mode: "driving",
+        note: "步行、打车和补买混合日，Directions 默认 driving 便于跨区估时。",
+        stops: [
+          { label: "A", name: "Starbucks Reserve Roastery", query: "Starbucks Reserve Roastery Seattle" },
+          { label: "B", name: "Capitol Hill", query: "Capitol Hill Seattle" },
+          { label: "C", name: "Gas Works Park", query: "Gas Works Park" },
+          { label: "D", name: "Lake Union", query: "Lake Union Seattle" },
+          { label: "E", name: "Fremont Troll", query: "Fremont Troll" },
+          { label: "F", name: "University Village", query: "University Village Seattle" },
+          { label: "G", name: "Whole Foods Market", query: "Whole Foods Market Seattle" }
+        ]
+      },
+      {
+        day: 10,
+        title: "机场租车 + Museum of Flight + UW",
+        mode: "driving",
+        note: "自驾日，注意停车费和车内物品安全。",
+        stops: [
+          { label: "A", name: "SeaTac Rental Car Facility", query: "Seattle-Tacoma International Airport Rental Car Facility" },
+          { label: "B", name: "Museum of Flight", query: "Museum of Flight Seattle" },
+          { label: "C", name: "University of Washington", query: "University of Washington" },
+          { label: "D", name: "Suzzallo Library", query: "Suzzallo Library" },
+          { label: "E", name: "Red Square", query: "Red Square University of Washington" },
+          { label: "F", name: "University Village", query: "University Village Seattle" },
+          { label: "G", name: "Seattle Airbnb", query: "425 Vine Street 503 Seattle WA 98121" }
+        ]
+      },
+      {
+        day: 11,
+        title: "Seattle → Mount Rainier",
+        mode: "driving",
+        note: "进山适应日，停车困难时优先保证 Paradise 与短徒步。",
+        stops: [
+          { label: "A", name: "Seattle Airbnb", query: "425 Vine Street 503 Seattle WA 98121" },
+          { label: "B", name: "Nisqually Entrance", query: "Nisqually Entrance Mount Rainier" },
+          { label: "C", name: "Paradise", query: "Paradise Mount Rainier" },
+          { label: "D", name: "Henry M. Jackson Visitor Center", query: "Henry M. Jackson Visitor Center" },
+          { label: "E", name: "Narada Falls", query: "Narada Falls" },
+          { label: "F", name: "Myrtle Falls", query: "Myrtle Falls" },
+          { label: "G", name: "Reflection Lakes", query: "Reflection Lakes" },
+          { label: "H", name: "Nisqually Lodge", query: "Nisqually Lodge Ashford" }
+        ]
+      },
+      {
+        day: 12,
+        title: "Mount Rainier 核心日",
+        mode: "driving",
+        note: "Day 12 早进山，Naches Peak Loop 不进入主路线。",
+        stops: [
+          { label: "A", name: "Nisqually Lodge", query: "Nisqually Lodge Ashford" },
+          { label: "B", name: "Paradise", query: "Paradise Mount Rainier" },
+          { label: "C", name: "Nisqually Vista Trail", query: "Nisqually Vista Trail" },
+          { label: "D", name: "Alta Vista Trail", query: "Alta Vista Trail Mount Rainier" },
+          { label: "E", name: "Henry M. Jackson Visitor Center", query: "Henry M. Jackson Visitor Center" },
+          { label: "F", name: "Staypineapple The Maxwell Hotel", query: "Staypineapple The Maxwell Hotel Seattle" }
+        ]
+      },
+      {
+        day: 13,
+        title: "Seattle → Vancouver Airport Overnight",
+        mode: "driving",
+        note: "地图只显示酒店到西雅图机场，以及温哥华机场到机场酒店；飞行段不作为地面路线。",
+        stops: [
+          { label: "A", name: "Staypineapple The Maxwell Hotel", query: "Staypineapple The Maxwell Hotel Seattle" },
+          { label: "B", name: "Seattle-Tacoma International Airport", query: "Seattle-Tacoma International Airport" },
+          { label: "C", name: "Vancouver International Airport", query: "Vancouver International Airport" },
+          { label: "D", name: "Sandman Hotel Vancouver Airport", query: "Sandman Hotel Vancouver Airport" }
+        ]
+      },
+      {
+        day: 14,
+        title: "Vancouver → Shanghai",
+        mode: "driving",
+        note: "地图只显示机场酒店到 Vancouver International Airport。",
+        stops: [
+          { label: "A", name: "Sandman Hotel Vancouver Airport", query: "Sandman Hotel Vancouver Airport" },
+          { label: "B", name: "Vancouver International Airport", query: "Vancouver International Airport" }
+        ]
+      }
+    ];
+
+    const bookingItems = [
+      "FlyOver Canada",
+      "Capilano Suspension Bridge",
+      "Vancouver Aquarium",
+      "Prince of Whales Whale Watching",
+      "Kitsilano Pool",
+      "Amtrak Cascades + I-94",
+      "Space Needle timed ticket",
+      "Water Taxi 船班确认",
+      "Museum of Flight",
+      "University of Washington Suzzallo Library 开放时间",
+      "Mount Rainier 门票 / timed entry 政策确认",
+      "租车订单",
+      "西雅图 → 温哥华机票",
+      "温哥华 → 上海航班"
+    ];
+
+    const riskItems = [
+      "不拖大行李去观鲸。",
+      "西雅图租车后车内不要放包。",
+      "雷尼尔山早晚温差大。",
+      "Paradise 停车紧张，Day 12 早进山。",
+      "Space Needle 是否上塔看天气和票。",
+      "Pioneer Square 晚上不深逛。",
+      "Day 13 不安排重体力。",
+      "出发前再确认 Mount Rainier 是否需要 timed entry。",
+      "跨境火车提前处理 I-94。",
+      "所有门票和开放时间出发前再官网确认。"
+    ];
+
+    const compactItems = [
+      "Day 1：抵达温哥华 + Coal Harbour + Gastown",
+      "Day 2：轻松上午 + Capilano",
+      "Day 3：Stanley Park + Aquarium + English Bay",
+      "Day 4：Granville Island + Whale Watching",
+      "Day 5：UBC + Kitsilano",
+      "Day 6：Amtrak 到西雅图 + Pike Place",
+      "Day 7：Seattle Center",
+      "Day 8：Alki Beach",
+      "Day 9：Capitol Hill + Gas Works + Shopping",
+      "Day 10：租车 + Museum of Flight + UW",
+      "Day 11：西雅图 → Mount Rainier",
+      "Day 12：Mount Rainier 核心日 → 西雅图",
+      "Day 13：西雅图 → 温哥华",
+      "Day 14：温哥华 → 上海"
+    ];
+
+    const packingItems = [
+      "护照 / 签证 / I-94",
+      "国际驾照翻译件或驾照材料",
+      "防晒",
+      "墨镜",
+      "帽子",
+      "防风外套",
+      "雷尼尔山厚衣服",
+      "晕船药",
+      "充电宝",
+      "儿童零食",
+      "水壶",
+      "轻便雨衣",
+      "常用药",
+      "纸巾湿巾",
+      "离线地图"
+    ];
+
+    const cityMatches = (city, filter) => {
+      if (filter === "All") return true;
+      if (filter === "Transit") return city.includes("Transit");
+      return city.includes(filter);
+    };
+
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char]));
+
+    const mapUrl = place => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
+
+    function buildDirectionsUrl(stops, mode) {
+      const origin = encodeURIComponent(stops[0].query);
+      const destination = encodeURIComponent(stops[stops.length - 1].query);
+      const waypoints = stops.slice(1, -1).map(stop => encodeURIComponent(stop.query)).join("|");
+      let url = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}`;
+      if (waypoints) url += `&waypoints=${waypoints}`;
+      if (mode) url += `&travelmode=${mode}`;
+      return url;
+    }
+
+    const list = (items, ordered = false) => {
+      const tag = ordered ? "ol" : "ul";
+      return `<${tag}>${items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</${tag}>`;
+    };
+
+    const renderDailyMap = day => {
+      const route = dailyRoutes.find(item => item.day === day.day);
+      if (!route || route.stops.length < 2) return "";
+      const directionsUrl = buildDirectionsUrl(route.stops, route.mode);
+      return `
+        <div class="mini-block daily-map full">
+          <div class="daily-map-head">
+            <span class="daily-map-kicker">Daily Map / 今日路线地图</span>
+            <h4 class="daily-map-title">${escapeHtml(route.title)}</h4>
+            <p class="daily-map-mode">Travel mode: ${escapeHtml(route.mode || "mixed")} · ${escapeHtml(route.note)}</p>
+          </div>
+          <div class="route-visual">
+            ${route.stops.map(stop => `
+              <div class="route-stop">
+                <span class="route-marker">${escapeHtml(stop.label)}</span>
+                <div class="route-name">
+                  ${escapeHtml(stop.name)}
+                  <div class="route-query">${escapeHtml(stop.query)}</div>
+                </div>
+                <a class="map-btn route-map-link" href="${mapUrl(stop.query)}" target="_blank" rel="noopener">Map</a>
+              </div>
+            `).join("")}
+          </div>
+          <div class="route-actions">
+            <a class="map-btn route-full-btn" href="${directionsUrl}" target="_blank" rel="noopener">Open Day ${day.day} Route in Google Maps</a>
+            <p class="route-help">打开当天路线地图</p>
+          </div>
+        </div>
+      `;
+    };
+
+    const renderDay = day => {
+      const optionHtml = day.options ? `
+        <div class="mini-block full">
+          <h4>Day ${day.day} 上午选项</h4>
+          <div class="option-grid">
+            ${day.options.map(option => `
+              <div class="option-card">
+                <strong>${escapeHtml(option.title)}</strong>
+                <div>${escapeHtml(option.desc)}</div>
+                <div class="keywords">${option.places.map(place => `<span class="keyword">${escapeHtml(place)}</span>`).join("")}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>` : "";
+
+      const foodHtml = day.food ? `
+        <div class="mini-block food">
+          <h4>Food Backup</h4>
+          ${list(day.food)}
+        </div>` : "";
+
+      return `
+        <article class="day-card open" data-city="${escapeHtml(day.city)}">
+          <button class="day-summary" type="button" aria-expanded="true">
+            <div>
+              <span class="day-tag">Day ${day.day} · ${escapeHtml(day.city)}</span>
+              <h3>${escapeHtml(day.date)}｜${escapeHtml(day.theme)}</h3>
+              <p class="meta-line"><span>住宿：${escapeHtml(day.stay)}</span></p>
+              <div class="keywords">${day.keywords.map(keyword => `<span class="keyword">${escapeHtml(keyword)}</span>`).join("")}</div>
+            </div>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="detail">
+            <div class="detail-grid">
+              <div class="mini-block">
+                <h4>建议时间轴</h4>
+                ${list(day.timeline)}
+              </div>
+              ${renderDailyMap(day)}
+              <div class="mini-block">
+                <h4>主线行程</h4>
+                ${list(day.route, true)}
+              </div>
+              ${optionHtml}
+              <div class="mini-block">
+                <h4>Backup / 可删减项</h4>
+                ${list(day.backup)}
+              </div>
+              <div class="mini-block">
+                <h4>交通方式</h4>
+                <p>${escapeHtml(day.transport)}</p>
+              </div>
+              <div class="mini-block">
+                <h4>门票与预约提醒</h4>
+                <p>${escapeHtml(day.booking)}</p>
+              </div>
+              <div class="mini-block">
+                <h4>Tips</h4>
+                ${list(day.tips)}
+              </div>
+              ${foodHtml}
+              <div class="mini-block full">
+                <h4>Google Maps 地点链接</h4>
+                <div class="map-list">
+                  ${day.maps.map(place => `<a class="map-btn" href="${mapUrl(place)}" target="_blank" rel="noopener">${escapeHtml(place)}</a>`).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    };
+
+    const renderDays = (filter = "All") => {
+      const grid = document.querySelector("#daysGrid");
+      grid.innerHTML = days.filter(day => cityMatches(day.city, filter)).map(renderDay).join("");
+    };
+
+    const renderSimpleList = (selector, items, className, checkbox = false) => {
+      document.querySelector(selector).innerHTML = items.map((item, index) => {
+        if (checkbox) {
+          return `<label class="${className}"><input type="checkbox" aria-label="${escapeHtml(item)}"><span>${escapeHtml(item)}</span></label>`;
+        }
+        return `<div class="${className}"><span>${escapeHtml(item)}</span></div>`;
+      }).join("");
+    };
+
+    document.addEventListener("click", event => {
+      const summary = event.target.closest(".day-summary");
+      if (!summary) return;
+      const card = summary.closest(".day-card");
+      const open = card.classList.toggle("open");
+      summary.setAttribute("aria-expanded", String(open));
+    });
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        renderDays(button.dataset.filter);
+      });
+    });
+
+    document.querySelector("#compactToggle").addEventListener("click", event => {
+      document.body.classList.toggle("compact");
+      event.currentTarget.textContent = document.body.classList.contains("compact") ? "Show Full View" : "Show Compact View";
+    });
+
+    document.querySelector("#printBtn").addEventListener("click", () => window.print());
+
+    renderDays();
+    renderSimpleList("#bookingList", bookingItems, "check-item", true);
+    renderSimpleList("#riskList", riskItems, "risk-item");
+    renderSimpleList("#compactList", compactItems, "compact-item");
+    renderSimpleList("#packingList", packingItems, "pack-item");
+  </script>
+</body>
+</html>
